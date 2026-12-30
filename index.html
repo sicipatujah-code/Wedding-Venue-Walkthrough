@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20352a">
+  <meta name="description" content="Nayla & Arga — undangan pernikahan dengan pengalaman walkthrough venue sinematik.">
+  <title>Nayla & Arga · A Wedding Journey</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/entrance.webp" as="image">
+  <link rel="preload" href="assets/cormorant-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <noscript>
+    <style>
+      .walkthrough {
+        height: auto !important
+      }
+
+      .stage {
+        position: relative !important;
+        height: auto !important;
+        overflow: visible !important
+      }
+
+      .scene {
+        position: relative !important;
+        min-height: 100svh !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important
+      }
+
+      .film,
+      .film-plate,
+      .scene-controls,
+      .film-progress,
+      .walkthrough .chapter-btn {
+        display: none !important
+      }
+
+      .scene:before {
+        opacity: 1 !important
+      }
+
+      .site-header {
+        background: #23372be8 !important;
+        color: #fff !important
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <a class="skip-link" href="#details">Lewati walkthrough</a>
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="Nayla dan Arga, halaman awal"><span>N</span><em>&</em><span>A</span></a>
+    <nav id="nav" aria-label="Navigasi halaman"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a
+        href="#galeri">Galeri</a></nav>
+    <div class="header-actions"><a class="rsvp-nav" href="#rsvp">RSVP</a><button class="menu-toggle" id="menu-toggle"
+        aria-label="Buka menu" type="button" aria-expanded="false"
+        aria-controls="nav"><span></span><span></span></button></div>
+  </header>
+  <main id="top">
+    <section class="walkthrough" id="walkthrough" aria-label="Perjalanan sinematik menuju pernikahan">
+      <div class="stage" id="stage">
+        <img class="film-plate" id="plate" src="assets/entrance.webp" alt="" fetchpriority="high">
+        <canvas class="film" id="film" aria-hidden="true"></canvas>
+        <div class="film-shading" aria-hidden="true"></div>
+        <section class="scene scene-entrance active" data-scene="0" aria-label="Pembuka">
+          <div class="entry-copy">
+            <p class="scene-kicker">THE WEDDING OF</p>
+            <h1>Nayla<span> &amp; Arga.</span></h1>
+            <p class="entry-date">Minggu, 22 Agustus 2027 · Bandung</p>
+          </div>
+          <div class="entry-guest"><span>Dengan penuh cinta mengundang</span><strong
+              id="guest">Bapak/Ibu/Saudara/i</strong><button class="pill chapter-btn" type="button" data-go="1">Buka
+              Undangan <span class="round-chevron" aria-hidden="true"></span></button></div>
+        </section>
+        <section class="scene scene-aisle" data-scene="1" aria-label="Selamat datang" aria-hidden="true">
+          <div class="spatial-sign" id="spatial-sign"><span>SELAMAT DATANG</span><em>in our little forever.</em></div>
+          <div class="aisle-message">
+            <p class="scene-kicker">A DAY TO REMEMBER</p>
+            <h2>Setiap langkah<br>membawa kita <em>pulang.</em></h2>
+            <p>Perjalanan yang dimulai dari pertemuan sederhana. Hari ini, kami mengajak Anda menjadi bagian dari kisah
+              kami.</p>
+          </div>
+          <button type="button" class="pill ghost chapter-btn" data-go="2">Lanjutkan Perjalanan</button>
+        </section>
+        <section class="scene scene-promise" data-scene="2" aria-label="Janji pernikahan" aria-hidden="true">
+          <div class="promise-bg" aria-hidden="true"></div>
+          <div class="promise-copy">
+            <p class="scene-kicker">SATU JANJI</p>
+            <h2>Dua hati.<br><em>Satu selamanya.</em></h2>
+            <p>Di hadapan keluarga dan orang-orang terkasih, kami memilih satu sama lain untuk hari ini dan setiap hari
+              setelahnya.</p>
+            <p class="ring-hint">Jelajahi cincin dengan gerakan kursor atau sentuhan.</p>
+          </div>
+          <div class="ring-stage" id="ring-stage" role="img" aria-label="Visualisasi cincin emas tiga dimensi">
+            <div class="ring-ellipse"></div>
+            <div class="ring-ellipse second"></div>
+            <div class="ring-fallback"><img src="assets/rings.webp" alt=""></div><canvas id="rings"
+              aria-hidden="true"></canvas>
+            <span class="ring-inscription">N &amp; A / 22.08.2027</span>
+          </div>
+        </section>
+        <section class="scene scene-ceremony" data-scene="3" aria-label="Akad nikah" aria-hidden="true">
+          <div class="venue-heading">
+            <p class="scene-kicker">AKAD NIKAH</p>
+            <h2>Mengikat<br><em>janji suci.</em></h2>
+          </div>
+          <article class="glass ceremony-card" id="ceremony-card">
+            <p class="glass-label">MINGGU, 22 AGUSTUS 2027</p>
+            <h3>Akad Nikah</h3>
+            <div class="glass-line"><span>Waktu</span><strong>08.00 WIB</strong></div>
+            <div class="glass-line"><span>Lokasi</span><strong>Bandung, Jawa Barat</strong></div>
+            <details>
+              <summary>Detail prosesi</summary>
+              <p>Prosesi sakral untuk memulai lembaran baru bersama keluarga dan orang-orang terkasih.</p>
+            </details>
+            <a class="pill card-button" href="#acara">Lihat Detail Acara</a>
+          </article>
+        </section>
+        <section class="scene scene-reception" data-scene="4" aria-label="Resepsi pernikahan" aria-hidden="true">
+          <div class="venue-heading reception-heading">
+            <p class="scene-kicker">RESEPSI PERNIKAHAN</p>
+            <h2>Merayakan<br><em>kebersamaan.</em></h2>
+          </div>
+          <div class="glass-stack">
+            <article class="glass stack-card first">
+              <div class="card-image"><img src="assets/reception.webp" alt="Ilustrasi meja resepsi"></div>
+              <p class="glass-label">11.00 – 14.00 WIB</p>
+              <h3>Resepsi</h3>
+              <p>Rayakan hari bahagia kami dengan kehadiran Anda.</p><a class="pill card-button" href="#acara">Jadwal
+                Resepsi</a>
+            </article>
+            <article class="glass stack-card second-card">
+              <div class="card-image"><img src="assets/garden.webp" alt="Ilustrasi taman pelaminan"></div>
+              <p class="glass-label">BANDUNG, JAWA BARAT</p>
+              <h3>Lokasi Acara</h3>
+              <p>Tempat berkumpul bersama orang-orang terkasih.</p><a class="pill card-button muted-button"
+                href="https://www.google.com/maps/search/?api=1&query=Bandung%2C%20Jawa%20Barat" target="_blank"
+                rel="noopener">Lihat Area Lokasi</a>
+            </article>
+            <article class="glass stack-card third">
+              <div class="card-image"><img src="assets/detail.webp" alt="Ilustrasi cincin dan bunga"></div>
+              <p class="glass-label">KONFIRMASI</p>
+              <h3>Kehadiran Anda</h3>
+              <p>Doa dan restu Anda adalah hadiah terindah.</p><a class="pill card-button" href="#rsvp">Isi RSVP</a>
+            </article>
+          </div>
+        </section>
+        <section class="scene scene-overview" data-scene="5" aria-label="Hari pernikahan" aria-hidden="true">
+          <div class="overview-copy">
+            <p class="scene-kicker">SAVE THE DATE</p>
+            <h2>Our forever<br><em>begins here.</em></h2>
+            <p class="overview-date">22 Agustus 2027 · Bandung, Indonesia</p>
+            <div class="mini-countdown" aria-label="Hitung mundur pernikahan">
+              <div><b data-count="days">—</b><span>Hari</span></div>
+              <div><b data-count="hours">—</b><span>Jam</span></div>
+              <div><b data-count="minutes">—</b><span>Menit</span></div>
+              <div><b data-count="seconds">—</b><span>Detik</span></div>
+            </div>
+            <a class="pill" href="#details">Lihat Undangan Lengkap</a>
+          </div>
+        </section>
+        <div class="scene-controls" aria-label="Navigasi adegan">
+          <button type="button" id="prev" aria-label="Adegan sebelumnya"><span class="chevron left"></span></button>
+          <span id="chapter-label">PEMBUKA</span>
+          <button type="button" id="next" aria-label="Adegan berikutnya"><span class="chevron right"></span></button>
+        </div>
+        <div class="film-progress">
+          <div class="timeline-track" id="timeline" aria-label="Pilih bab walkthrough">
+            <button data-go="0" type="button" aria-label="Pembuka" aria-current="step"></button><button data-go="1"
+              type="button" aria-label="Lorong pelaminan"></button><button data-go="2" type="button"
+              aria-label="Janji pernikahan"></button><button data-go="3" type="button"
+              aria-label="Akad nikah"></button><button data-go="4" type="button" aria-label="Resepsi"></button><button
+              data-go="5" type="button" aria-label="Hari pernikahan"></button><i id="progress"></i>
+          </div><span>GULIR UNTUK MENJELAJAHI</span>
+        </div>
+      </div>
+    </section>
+    <div class="details" id="details">
+      <section class="section couple-section" id="mempelai">
+        <div class="photo-composition reveal"><img class="couple-photo" src="assets/couple.webp"
+            alt="Ilustrasi pasangan pengantin di taman" loading="lazy">
+          <div class="photo-mini"><img src="assets/detail.webp" alt="Ilustrasi tangan pengantin dan cincin"
+              loading="lazy"></div>
+        </div>
+        <div class="couple-copy reveal">
+          <p class="eyebrow">MEMPELAI</p>
+          <h2>Dengan cinta,<br><em>kami mengundang.</em></h2>
+          <p>Assalamu’alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
+            menyelenggarakan pernikahan kami.</p>
+          <div class="names">
+            <div>
+              <h3>Nayla Putri</h3>
+              <p>Putri dari Bapak H. Ahmad &amp; Ibu Hj. Siti</p>
+            </div><span>&amp;</span>
+            <div>
+              <h3>Arga Pratama</h3>
+              <p>Putra dari Bapak H. Rahmat &amp; Ibu Hj. Rina</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section event-section" id="acara">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">WAKTU &amp; TEMPAT</p>
+            <h2>Hari yang<br><em>dinantikan.</em></h2>
+          </div>
+          <p>Minggu, 22 Agustus 2027<br><strong>Bandung, Jawa Barat</strong></p>
+        </div>
+        <div class="countdown reveal" aria-label="Hitung mundur pernikahan">
+          <div><b data-count="days">—</b><span>Hari</span></div>
+          <div><b data-count="hours">—</b><span>Jam</span></div>
+          <div><b data-count="minutes">—</b><span>Menit</span></div>
+          <div><b data-count="seconds">—</b><span>Detik</span></div>
+        </div>
+        <div class="events">
+          <article class="event reveal"><img src="assets/aisle.webp" loading="lazy" alt="Ilustrasi area akad">
+            <div class="event-content">
+              <p class="eyebrow">AKAD NIKAH</p>
+              <h3>Mengikat janji.</h3>
+              <p>22 Agustus 2027 · 08.00 WIB</p>
+              <p>Bandung, Jawa Barat</p>
+            </div>
+          </article>
+          <article class="event reveal"><img src="assets/reception.webp" loading="lazy" alt="Ilustrasi area resepsi">
+            <div class="event-content">
+              <p class="eyebrow">RESEPSI</p>
+              <h3>Merayakan cinta.</h3>
+              <p>22 Agustus 2027 · 11.00–14.00 WIB</p>
+              <p>Bandung, Jawa Barat</p>
+            </div>
+          </article>
+        </div>
+        <div class="actions reveal"><a class="pill outline"
+            href="https://www.google.com/maps/search/?api=1&query=Bandung%2C%20Jawa%20Barat" target="_blank"
+            rel="noopener">Lihat Area Lokasi</a><button class="pill dark" id="calendar" type="button">Simpan
+            Kalender</button></div>
+        <p class="demo-note">Venue dan jadwal masih berupa contoh.</p>
+      </section>
+      <section class="section story-section" id="cerita">
+        <div class="story-photo reveal"><img src="assets/garden.webp" alt="Ilustrasi taman pernikahan" loading="lazy">
+        </div>
+        <div class="story-copy reveal">
+          <p class="eyebrow">OUR STORY</p>
+          <h2>Perjalanan<br>menuju <em>kita.</em></h2>
+          <div class="story-list">
+            <article><b>2022</b>
+              <div>
+                <h3>Awal bertemu</h3>
+                <p>Sebuah pertemuan sederhana menjadi awal cerita kami.</p>
+              </div>
+            </article>
+            <article><b>2025</b>
+              <div>
+                <h3>Memilih bersama</h3>
+                <p>Waktu mengajarkan bahwa cinta tumbuh dari hal-hal kecil.</p>
+              </div>
+            </article>
+            <article><b>2027</b>
+              <div>
+                <h3>Janji selamanya</h3>
+                <p>Siap membuka lembaran baru dengan doa dan restu.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section gallery-section" id="galeri">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">GALERI</p>
+            <h2>Kenangan<br><em>dalam bingkai.</em></h2>
+          </div>
+          <p>Setiap momen kecil layak dikenang.</p>
+        </div>
+        <div class="gallery"><button class="gallery-card reveal" data-photo="assets/couple.webp"
+            data-alt="Ilustrasi pasangan pengantin" type="button"><img src="assets/couple.webp"
+              alt="Ilustrasi pasangan pengantin" loading="lazy"><span>Kebersamaan</span></button><button
+            class="gallery-card reveal" data-photo="assets/detail.webp" data-alt="Ilustrasi detail cincin"
+            type="button"><img src="assets/detail.webp" alt="Ilustrasi detail cincin"
+              loading="lazy"><span>Selamanya</span></button><button class="gallery-card reveal"
+            data-photo="assets/reception.webp" data-alt="Ilustrasi resepsi" type="button"><img
+              src="assets/reception.webp" alt="Ilustrasi resepsi" loading="lazy"><span>Hari istimewa</span></button>
+        </div>
+      </section>
+    </div>
+    <section class="rsvp-section" id="rsvp">
+      <div class="rsvp-bg" aria-hidden="true"></div>
+      <div class="rsvp-copy reveal">
+        <p class="scene-kicker">KONFIRMASI KEHADIRAN</p>
+        <h2>Hadirlah<br><em>bersama kami.</em></h2>
+        <p>Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami. Mohon konfirmasi kehadiran untuk hari bahagia
+          ini.</p>
+      </div>
+      <form id="rsvp-form" class="rsvp-form reveal"><label for="name">Nama lengkap</label><input id="name" name="name"
+          required maxlength="90" placeholder="Nama Anda" autocomplete="name"><label for="attendance">Konfirmasi
+          kehadiran</label><select id="attendance" name="attendance" required>
+          <option value="">Pilih kehadiran</option>
+          <option value="Hadir">Saya akan hadir</option>
+          <option value="Tidak hadir">Maaf, belum bisa hadir</option>
+        </select><label for="guests">Jumlah tamu</label><select id="guests" name="guests" required>
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
+          <option value="4">4 orang</option>
+        </select><label for="wish">Ucapan &amp; doa (opsional)</label><textarea id="wish" name="wish" rows="3"
+          maxlength="600" placeholder="Tulis ucapan Anda"></textarea><button class="pill dark" type="submit">Simpan
+          Konfirmasi</button>
+        <p class="form-note">Demo: konfirmasi hanya tersimpan di perangkat ini.</p>
+        <p id="form-status" role="status" class="form-status"></p>
+      </form>
+    </section>
+    <footer>
+      <p>Terima kasih atas kehadiran dan doa restu Anda.</p><a href="#top">Nayla <em>&amp;</em> Arga</a>
+      <p>22 Agustus 2027</p><small>Undangan demonstrasi · Data, foto dan venue ilustrasi</small>
+    </footer>
+  </main>
+  <dialog id="lightbox" aria-label="Pratinjau galeri"><button id="close-photo" type="button"
+      aria-label="Tutup foto">×</button><img id="lightbox-img" alt=""></dialog>
+  <script src="app.js" defer></script>
+  <script src="scene.js" type="module"></script>
+</body>
+
+</html>
